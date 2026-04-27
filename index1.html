@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Taller JavaScript</title>
+</head>
+<body>
+
+  <h1 id="titulo">Hola Mundo</h1>
+  <button id="btn">Cambiar texto</button>
+
+  <hr>
+
+  <h2>Contador</h2>
+  <p id="numero">0</p>
+  <button id="aumentar">+</button>
+  <button id="disminuir">-</button>
+
+  <script>
+    // VARIABLES
+    let nombre = "Andrea Restrepo";
+    let edad = 40;
+    let estudiando = true;
+    console.log(nombre, edad, estudiando);
+
+    // ARRAY Y OBJETO
+    let colores = ["rojo", "azul", "verde"];
+    let estudiante = {
+      nombre: "Andrea Restrepo",
+      edad: 40,
+      curso: "JavaScript"
+    };
+    console.log(colores, estudiante);
+
+    // CONDICIONAL
+    let nota = 3.5;
+    if (nota >= 3) {
+      console.log("Aprobado");
+    } else {
+      console.log("Reprobado");
+    }
+
+    // CICLO
+    for (let i = 1; i <= 10; i++) {
+      console.log(i);
+    }
+
+    // DOM
+    let titulo = document.getElementById("titulo");
+    let boton = document.getElementById("btn");
+
+    boton.addEventListener("click", function() {
+      titulo.textContent = "Aprendiendo JavaScript";
+      titulo.style.color = "white";
+      titulo.style.backgroundColor = "black";
+      titulo.style.fontSize = "40px";
+    });
+
+    // CONTADOR
+    let contador = 0;
+    let numero = document.getElementById("numero");
+    let aumentar = document.getElementById("aumentar");
+    let disminuir = document.getElementById("disminuir");
+
+    aumentar.addEventListener("click", function() {
+      contador++;
+      actualizar();
+    });
+
+    disminuir.addEventListener("click", function() {
+      contador--;
+      actualizar();
+    });
+
+    function actualizar() {
+      numero.textContent = contador;
+
+      if (contador > 0) {
+        numero.style.color = "green";
+      } else if (contador < 0) {
+        numero.style.color = "red";
+      } else {
+        numero.style.color = "black";
+      }
+    }
+  </script>
+
+</body>
+</html>
